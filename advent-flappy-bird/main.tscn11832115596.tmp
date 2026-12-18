@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://by7nyx5t5cvmy"]
+
+[ext_resource type="Script" uid="uid://c47rpasm0tjg1" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cjn2evq46i28r" path="res://assest/bg.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cpolaw64bbxka" path="res://character_body_2d.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cflhbaw13oql0" path="res://ground.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dsjejbmy1ri8r" path="res://canvas_layer.tscn" id="6_7mycd"]
+
+[node name="Main" type="Node" unique_id=2082663634]
+script = ExtResource("1_h2yge")
+
+[node name="BackGround" type="Sprite2D" parent="." unique_id=61141398]
+texture = ExtResource("1_ig7tw")
+centered = false
+
+[node name="CharacterBody2D" parent="." unique_id=660470892 instance=ExtResource("3_1bvp3")]
+
+[node name="Ground" parent="." unique_id=434877896 instance=ExtResource("4_1bvp3")]
+z_index = 1
+
+[node name="PipeTimer" type="Timer" parent="." unique_id=1316912629]
+wait_time = 1.5
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1761891127]
+z_index = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "SCORE: 0"
+
+[node name="CanvasLayer" parent="." unique_id=1784998432 instance=ExtResource("6_7mycd")]
+
+[connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]
+[connection signal="restart" from="CanvasLayer" to="." method="_on_canvas_layer_restart"]

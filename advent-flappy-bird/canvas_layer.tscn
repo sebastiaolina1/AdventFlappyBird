@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dsjejbmy1ri8r"]
+
+[ext_resource type="Script" uid="uid://bovxvimbmdepb" path="res://canvas_layer.gd" id="1_tg4cr"]
+[ext_resource type="Texture2D" uid="uid://b374agdjbsq2l" path="res://assest/restart.png" id="1_v2lfg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wf015"]
+texture = ExtResource("1_v2lfg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tg4cr"]
+texture = ExtResource("1_v2lfg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_37rai"]
+texture = ExtResource("1_v2lfg")
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1784998432]
+script = ExtResource("1_tg4cr")
+
+[node name="Button" type="Button" parent="." unique_id=734392482]
+offset_left = 342.0
+offset_top = 350.0
+offset_right = 502.0
+offset_bottom = 413.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_wf015")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tg4cr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_37rai")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
