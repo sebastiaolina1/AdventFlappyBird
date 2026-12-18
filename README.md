@@ -6,6 +6,7 @@ A Christmas-themed version of the classic Flappy Bird game! Instead of the tradi
 
 - **Left Mouse Button:** Make Santa jump.
 - **0 (Zero):** Turn the background music on or off.
+- **CLICK HERE TO INSTALL** : https://guilhermesantoss.itch.io/santaflappy
 
 Avoid the obstacles and try to get the highest score possible!
 
